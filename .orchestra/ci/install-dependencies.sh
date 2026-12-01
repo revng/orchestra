@@ -226,6 +226,7 @@ if [[ "$INSTALL_TYPE" = "standard" || "$INSTALL_TYPE" = "full" ]]; then
 fi
 
 if [[ "$INSTALL_TYPE" = "full" ]]; then
+  # Install postgresql repo
   wget -O /etc/apt/keyrings/postgres.key https://www.postgresql.org/media/keys/ACCC4CF8.asc
   cat - > /etc/apt/sources.list.d/postgres.sources <<EOF
 Types: deb
@@ -234,6 +235,18 @@ Suites: ${UBUNTU_CODENAME}-pgdg
 Architectures: amd64
 Components: main
 Signed-By: /etc/apt/keyrings/postgres.key
+EOF
+  # Install ffmpeg 9 ppa
+  FFMPEG9_PGP_KEY_ID='0xF4E48910A020E77056748B745738AE8480447DDF'
+  wget -O /etc/apt/keyrings/ffmpeg9.key \
+       "https://keyserver.ubuntu.com/pks/lookup?search=${FFMPEG9_PGP_KEY_ID}&op=get"
+  cat - > /etc/apt/sources.list.d/ubuntuhandbook1-ffmpeg9.sources <<EOF
+Types: deb
+URIs: https://ppa.launchpadcontent.net/ubuntuhandbook1/ffmpeg9/ubuntu/
+Suites: ${UBUNTU_CODENAME}
+Architectures: amd64 i386
+Components: main
+Signed-By: /etc/apt/keyrings/ffmpeg9.key
 EOF
 fi
 
