@@ -116,9 +116,9 @@ multipart_chunk_size_mb = 1024
 # Do not set metadata with unix permissions
 preserve_attrs = False
 
-# When sync-ing, remove files that are only present in S3
-delete_removed = True
-delete_after = True
+# When sync-ing, do not remove files that are only present in S3
+delete_removed = False
+delete_after = False
 
 # Logging
 verbosity = ERROR
