@@ -475,3 +475,17 @@ def github_hook():
 
     return "All good\n", 200
 
+
+def main():
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("username")
+    parser.add_argument("repo_url")
+    parser.add_argument("branch")
+    args = parser.parse_args()
+    trigger_ci(args.username, args.repo_url, args.repo_url, f"refs/heads/{args.branch}")
+
+
+if __name__ == "__main__":
+    main()
