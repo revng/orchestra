@@ -41,6 +41,11 @@ install: |
   # Remove all extensions not specified in `product.json:.builtinExtensions`
   remove_extraneous_extensions "$INSTALL_DIR/product.json" \
                                "$INSTALL_DIR/static/extensions"
+  
+  # Add test code so that downstream users can build upon it
+  mkdir -p "${DESTDIR}${ORCHESTRA_ROOT}/share/revng-studio/tests"
+  cp -raT "$SOURCE_DIR/tests" \
+          "${DESTDIR}${ORCHESTRA_ROOT}/share/revng-studio/tests"
 #@ end
 
 #@overlay/match by=overlay.all, expects=1
